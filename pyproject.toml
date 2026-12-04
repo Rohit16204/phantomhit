@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantomhit"
+version = "0.1.0"
+description = "Measure (and fix) stale KV-cache beliefs in cache-aware LLM routers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rohit" }]
+keywords = ["llm-serving", "kv-cache", "prefix-caching", "load-balancing", "mlsys", "simulation"]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "hypothesis>=6", "ruff>=0.4", "matplotlib>=3.7"]
+
+[project.scripts]
+phantomhit = "phantomhit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rohit16204/phantomhit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
